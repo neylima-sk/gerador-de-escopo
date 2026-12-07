@@ -1,0 +1,47 @@
+# Mantém o projeto do Supabase (plano gratuito) ativo.
+# O Supabase pausa projetos gratuitos após 7 dias sem uso; esta tarefa acessa o banco a cada 3 dias.
+# O GitHub desliga tarefas agendadas após 60 dias sem alterações no repositório; por isso,
+# quando o último commit tiver mais de 30 dias, a tarefa registra um commit vazio.
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    - cron: "17 11 */3 * *"   # a cada 3 dias, 08:17 (horário de Brasília)
+  workflow_dispatch:           # permite rodar manualmente na aba Actions
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Acessar o banco (função public.ping)
+        run: |
+          URL=$(sed -n "s/^const SUPABASE_URL = '\(.*\)';/\1/p" js/supabase-config.js)
+          CHAVE=$(sed -n "s/^const SUPABASE_CHAVE = '\(.*\)';/\1/p" js/supabase-config.js)
+          for tentativa in 1 2 3; do
+            STATUS=$(curl -s -o resposta.txt -w "%{http_code}" -X POST "$URL/rest/v1/rpc/ping" \
+              -H "apikey: $CHAVE" -H "Content-Type: application/json" -d '{}')
+            echo "Tentativa $tentativa: HTTP $STATUS - $(cat resposta.txt)"
+            [ "$STATUS" = "200" ] && exit 0
+            sleep 30
+          done
+          echo "::error::O Supabase não respondeu. O projeto pode estar pausado: reative em https://supabase.com/dashboard"
+          exit 1
+
+      - name: Manter a tarefa agendada ligada (commit vazio se o repositório estiver parado há 30 dias)
+        run: |
+          ULTIMO=$(git log -1 --format=%ct)
+          DIAS=$(( ( $(date +%s) - ULTIMO ) / 86400 ))
+          echo "Último commit há $DIAS dias"
+          if [ "$DIAS" -ge 30 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Manutenção automática: mantém a tarefa agendada ativa"
+            git push
+          fi
