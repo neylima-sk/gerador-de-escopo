@@ -191,6 +191,7 @@ function carregarApp(codigoCatalogo) {
         document.body.classList.remove('nao-logado');
         $('usuario-email').textContent = auth.email;
         document.querySelectorAll('.so-admin').forEach(el => { el.hidden = !auth.admin; });
+        iniciarLayout(auth.email);
         iniciarInatividade();
     };
     main.onerror = () => mostrarLogin('entrar', 'Não foi possível carregar a aplicação.', true);

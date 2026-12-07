@@ -65,8 +65,65 @@
     </div>
 </main>
 
+<div class="app">
+
+<!-- ==================== MENU LATERAL ==================== -->
+<aside class="menu-lateral" id="menu-lateral" aria-label="Menu">
+    <div class="menu-marca">
+        <div class="menu-logo" aria-hidden="true">GE</div>
+        <div class="menu-marca-texto"><strong>Gerador de Escopo</strong><small>Sankhya BP MS</small></div>
+        <button class="menu-recolher" type="button" onclick="alternarMenu()" aria-label="Recolher menu" title="Recolher menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+    </div>
+
+    <nav class="menu-nav">
+        <button class="tab-btn menu-item active" type="button" data-tab="tab-escopo" onclick="irPara('tab-escopo')" title="Escopo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            <span>Escopo</span>
+        </button>
+        <div class="menu-subitens" id="menu-subitens">
+            <a class="menu-sub" href="#sec-dados" data-secao="sec-dados">Dados do projeto</a>
+            <a class="menu-sub" href="#sec-participantes" data-secao="sec-participantes">Participantes</a>
+            <a class="menu-sub" href="#sec-modulos" data-secao="sec-modulos">Módulos</a>
+            <a class="menu-sub" href="#sec-cnpj" data-secao="sec-cnpj">Escopo por CNPJ</a>
+            <a class="menu-sub" href="#sec-nao-escopo" data-secao="sec-nao-escopo">Não escopo</a>
+            <a class="menu-sub" href="#sec-horas" data-secao="sec-horas">Horas</a>
+            <a class="menu-sub" href="#sec-finalizacao" data-secao="sec-finalizacao">Finalização</a>
+        </div>
+        <button class="tab-btn menu-item" type="button" data-tab="tab-sintonia" onclick="irPara('tab-sintonia')" title="Sintonia comercial">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+            <span>Sintonia comercial</span>
+        </button>
+        <button class="tab-btn menu-item" type="button" data-tab="tab-simulacoes" onclick="irPara('tab-simulacoes')" title="Simulações e versões">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+            <span>Simulações e versões</span>
+        </button>
+
+        <div class="menu-grupo so-admin" hidden>Administração</div>
+        <button class="tab-btn menu-item so-admin" type="button" data-tab="tab-usuarios" onclick="irPara('tab-usuarios'); renderizarUsuarios()" title="Usuários" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>
+            <span>Usuários</span>
+        </button>
+    </nav>
+
+    <div class="menu-rodape">
+        <div class="menu-avatar" id="usuario-iniciais" aria-hidden="true"></div>
+        <span class="menu-email" id="usuario-email"></span>
+        <button class="menu-sair" type="button" onclick="sair()" aria-label="Sair" title="Sair">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-3"/><path d="M9 12h12M18 9l3 3-3 3"/></svg>
+        </button>
+    </div>
+</aside>
+<div class="menu-fundo" onclick="fecharMenuMobile()"></div>
+
+<div class="area-principal">
+
 <!-- ==================== BARRA DA SIMULAÇÃO ==================== -->
 <header class="sim-bar">
+    <button class="btn-menu" type="button" onclick="abrirMenuMobile()" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
     <div class="sim-info">
         <span class="sim-nome" id="sim-nome">Nova simulação</span>
         <span class="sim-versao" id="sim-versao" hidden></span>
@@ -74,29 +131,24 @@
     </div>
     <div class="sim-acoes">
         <button class="btn" type="button" onclick="novaSimulacao()">Nova</button>
-        <button class="btn" type="button" onclick="openTab('tab-simulacoes')">Simulações salvas</button>
+        <button class="btn" type="button" onclick="irPara('tab-simulacoes')">Simulações salvas</button>
         <button class="btn btn-salvar" type="button" onclick="abrirModalSalvar()" title="Atalho: Ctrl+S">Salvar versão</button>
-        <span class="usuario-logado" id="usuario-email"></span>
-        <button class="btn" type="button" onclick="sair()">Sair</button>
     </div>
 </header>
 
 <div class="container">
 
-    <div class="tabs">
-        <button class="tab-btn active" type="button" data-tab="tab-escopo" onclick="openTab('tab-escopo')">Gerador de Escopo</button>
-        <button class="tab-btn" type="button" data-tab="tab-sintonia" onclick="openTab('tab-sintonia')">Sintonia Comercial</button>
-        <button class="tab-btn" type="button" data-tab="tab-simulacoes" onclick="openTab('tab-simulacoes')">Simulações e Versões</button>
-        <button class="tab-btn so-admin" type="button" data-tab="tab-usuarios" onclick="openTab('tab-usuarios'); renderizarUsuarios()" hidden>Usuários</button>
-    </div>
-
     <!-- ==================== ABA: USUÁRIOS (somente admin) ==================== -->
     <div id="tab-usuarios" class="tab-content">
-        <h1>E-mails autorizados</h1>
-        <p class="text-muted">Só os e-mails desta lista podem criar acesso. Depois de cadastrado, a pessoa abre o site, clica em
-            <strong>Primeiro acesso? Crie sua senha</strong> e define a própria senha. Se ela esquecer a senha, use <strong>Redefinir senha</strong>
-            e peça para criar de novo.</p>
+        <div class="pagina-topo">
+            <h1>Usuários</h1>
+            <p class="text-muted">Só os e-mails desta lista podem criar acesso. Depois de cadastrado, a pessoa abre o site, clica em
+                <strong>Primeiro acesso? Crie sua senha</strong> e define a própria senha. Se ela esquecer a senha, use <strong>Redefinir senha</strong>
+                e peça para criar de novo.</p>
+        </div>
 
+        <section class="cartao">
+        <h2>E-mails autorizados</h2>
         <form class="painel-qtd usuarios-form" onsubmit="cadastrarUsuario(event)">
             <div class="form-group">
                 <label for="novo-email">E-mail</label>
@@ -114,17 +166,31 @@
             <thead><tr><th>E-mail</th><th>Nome</th><th>Acesso</th><th class="center">Admin</th><th class="center">Ações</th></tr></thead>
             <tbody id="usuarios-lista"></tbody>
         </table>
+        </section>
 
-        <h2 class="secao">Catálogo de packs (data.js)</h2>
+        <section class="cartao">
+        <h2>Catálogo de packs (data.js)</h2>
         <p class="text-muted"><span id="catalogo-info"></span><br>
             O catálogo fica no banco, não no site. Para atualizar a minutagem, edite o data.js no seu computador e envie aqui.</p>
         <input type="file" accept=".js,text/javascript" onchange="enviarCatalogoAdmin(this)">
+        </section>
     </div>
 
     <!-- ==================== ABA: ESCOPO ==================== -->
     <div id="tab-escopo" class="tab-content active">
-        <h1>Gerador de Escopo BP MS - Sankhya</h1>
+        <div class="pagina-topo">
+            <h1>Gerador de Escopo</h1>
+            <p class="text-muted">BP MS · Sankhya</p>
+        </div>
 
+        <div class="resumo-horas" aria-live="polite">
+            <div class="resumo-item"><span>Horas calculadas</span><strong id="resumo-calculadas">0 h</strong></div>
+            <div class="resumo-item"><span>Total desejado</span><strong id="resumo-desejado">0 h</strong></div>
+            <div class="resumo-item"><span>Módulos no escopo</span><strong id="resumo-modulos">0</strong></div>
+        </div>
+
+        <section class="cartao" id="sec-dados">
+        <h2>Dados do projeto</h2>
         <div class="grid-2">
             <div class="form-group">
                 <label for="cliente">Parceiro (Cliente):</label>
@@ -158,7 +224,9 @@
             <label for="data-doc">Cidade/UF e Data de Validação:</label>
             <input type="text" id="data-doc" placeholder="Em branco: Campo Grande/MS e a data do dia em que o documento for gerado">
         </div>
+        </section>
 
+        <section class="cartao" id="sec-participantes">
         <h2>Participantes</h2>
         <p class="text-muted">Marque a caixa <strong>Assina?</strong> para gerar a linha de assinatura.</p>
         <table id="tabela-participantes">
@@ -168,15 +236,19 @@
             <tbody></tbody>
         </table>
         <button class="btn btn-sm" type="button" onclick="addParticipante(); agendarVerificacao();">+ Adicionar Participante</button>
+        </section>
 
-        <h2 class="secao">Módulos do Escopo</h2>
+        <section class="cartao" id="sec-modulos">
+        <h2>Módulos do Escopo</h2>
         <div class="busca-packs">
             <input type="search" id="busca-pack" placeholder="Buscar pack por nome, código ou subprocesso" aria-label="Buscar pack" oninput="filtrarPacks()">
             <span class="busca-resultado" id="busca-resultado" aria-live="polite"></span>
         </div>
         <div id="modulos-container"></div>
+        </section>
 
-        <h2 class="secao" id="secao-cnpj">Escopo por CNPJ <small class="opcional">opcional</small></h2>
+        <section class="cartao" id="sec-cnpj">
+        <h2 id="secao-cnpj">Escopo por CNPJ <small class="opcional">opcional</small></h2>
         <p class="text-muted">Use quando o grupo tem CNPJs com escopos diferentes (uns só compram, outros só vendem, outros só financeiro).
             Liste cada CNPJ, marque o tipo e desmarque os processos que ele não usa. O rollout de cada CNPJ passa a ser
             % do tipo × horas dos processos dele (Matriz adicional 10%, Filial 5%, Principal já incluso), em vez de % × horas do escopo inteiro.</p>
@@ -188,13 +260,17 @@
                 <span class="cnpj-alerta" id="cnpj-alerta" aria-live="polite"></span>
             </div>
         </div>
+        </section>
 
-        <h2 class="secao">Não Escopo</h2>
+        <section class="cartao" id="sec-nao-escopo">
+        <h2>Não Escopo</h2>
         <div class="form-group">
             <textarea id="nao-escopo-texto" rows="6" placeholder="Ex:&#10;- Não contempla a implantação do módulo de contabilidade."></textarea>
         </div>
+        </section>
 
-        <h2 class="secao">Horas do projeto <small class="opcional">regra do Ploomes</small></h2>
+        <section class="cartao" id="sec-horas">
+        <h2>Horas do projeto <small class="opcional">regra do Ploomes</small></h2>
         <div class="regra-grid">
             <div class="regra-entradas">
                 <label class="regra-check"><input type="checkbox" id="regra-import-adic" onchange="calcularHoras()"> Importação de dados — pacote adicional (+8 h)</label>
@@ -242,8 +318,10 @@
                 </div>
             </div>
         </details>
+        </section>
 
-        <h2 class="secao">Finalização</h2>
+        <section class="cartao" id="sec-finalizacao">
+        <h2>Finalização</h2>
         <div class="grid-2">
             <div class="form-group">
                 <label for="horas-calculadas">Total de horas desejado (calculado):</label>
@@ -259,25 +337,34 @@
             <button class="btn btn-word btn-lg" type="button" onclick="gerarWordEscopo()">Gerar Word (.docx)</button>
             <button class="btn btn-html btn-lg" type="button" onclick="gerarHtmlEscopo()">Abrir HTML em nova aba</button>
         </div>
+        </section>
     </div>
 
     <!-- ==================== ABA: SINTONIA COMERCIAL ==================== -->
     <div id="tab-sintonia" class="tab-content">
-        <h1>Formulário de Levantamento para Sintonia Comercial</h1>
-        <p class="text-muted">Preencha os campos abaixo. As seções representam os blocos do formulário Excel original.</p>
+        <div class="pagina-topo">
+            <h1>Sintonia comercial</h1>
+            <p class="text-muted">Formulário de levantamento. As seções representam os blocos do formulário Excel original.</p>
+        </div>
 
+        <section class="cartao">
         <div id="sintonia-container"></div>
 
         <div class="actions-bar">
             <button class="btn btn-word btn-lg" type="button" onclick="gerarWordSintonia()">Gerar Word (.docx)</button>
             <button class="btn btn-html btn-lg" type="button" onclick="gerarHtmlSintonia()">Abrir HTML em nova aba</button>
         </div>
+        </section>
     </div>
 
     <!-- ==================== ABA: SIMULAÇÕES E VERSÕES ==================== -->
     <div id="tab-simulacoes" class="tab-content">
-        <h1>Simulações e Versões</h1>
+        <div class="pagina-topo">
+            <h1>Simulações e versões</h1>
+            <p class="text-muted">Versões salvas na pasta do seu computador, uma subpasta por cliente e proposta.</p>
+        </div>
 
+        <section class="cartao">
         <div class="pasta-status" id="pasta-status">
             <p id="pasta-texto">Nenhuma pasta conectada.</p>
             <div class="sim-acoes">
@@ -301,9 +388,12 @@
         </div>
 
         <div id="lista-simulacoes" class="lista-sim"></div>
+        </section>
     </div>
 
-</div>
+</div><!-- /.container -->
+</div><!-- /.area-principal -->
+</div><!-- /.app -->
 
 <!-- ==================== MODAL: SALVAR VERSÃO ==================== -->
 <div class="modal-fundo" id="modal-salvar" role="dialog" aria-modal="true" aria-labelledby="modal-salvar-titulo">
@@ -354,6 +444,7 @@
 
 <!-- O catálogo (antigo js/data.js) vem do banco após o login; depois o auth.js carrega o js/main.js -->
 <script src="js/supabase-config.js"></script>
+<script src="js/layout.js"></script>
 <script src="js/auth.js"></script>
 </body>
 </html>
