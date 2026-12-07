@@ -60,18 +60,5 @@ Os parâmetros ficam em `REGRA_HORAS`, no início do `js/data.js`.
 ## Atualizar a minutagem
 
 Os minutos de cada subprocesso estão no campo `subprocessos` de cada pack, em `js/data.js`
-(`[código do processo, subprocesso, minutos]`). Ao revisar a planilha, atualize os minutos ali.
-
-## Rodar com Docker
-
-Requer o Docker Desktop (Windows/macOS) ou o Docker Engine com o plugin Compose (Linux).
-
-```
-docker compose up -d
-```
-
-Abra `http://localhost:8080`. Para parar: `docker compose down`.
-
-Os arquivos são montados direto da pasta do projeto: depois de editar o `data.js`, basta atualizar a página.
-As simulações continuam sendo gravadas pelo navegador na pasta `simulacoes` do seu computador
-(conecte a pasta `gerador-sankhya` na aba **Simulações e Versões**).
+(`[código do processo, subprocesso, minutos]`). Ao revisar a planilha, atualize os minutos ali e envie o
+arquivo em **Usuários → Catálogo de packs** para o site passar a usar a nova versão.
